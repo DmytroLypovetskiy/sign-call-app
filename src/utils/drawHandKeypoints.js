@@ -3,9 +3,23 @@ export const drawHandKeypoints = (keypoints, ctx, gestureName = null) => {
 
   // Цвет в зависимости от жеста
   let color = "red"; // по умолчанию
-  if (gestureName === "ThumbsUp") color = "green";
-  else if (gestureName === "Victory") color = "blue";
-  else if (gestureName === "Stop") color = "orange";
+  if (!gestureName) gestureName = "";
+  switch (gestureName.toLowerCase()) {
+    case "thumbs_up":
+      color = "green";
+      break;
+    case "victory":
+      color = "blue";
+      break;
+    case "stop":
+      color = "orange";
+      break;
+    case "point":
+      color = "purple";
+      break;
+    default:
+      color = "red";
+  }
 
   // Рисуем точки
   keypoints.forEach(({ x, y }) => {
