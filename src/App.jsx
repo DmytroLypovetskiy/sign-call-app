@@ -1,16 +1,14 @@
-import React, { useRef } from "react";
 //import VideoCall from "./components/VideoCall";
-import HandSignDetector from "./components/HandSignDetector";
+import HandTracking from "./components/HandTracking";
 import './App.css';
 
 function App() {
-  const localVideoRef = useRef();
   
   return (
-    <div style={{ position: "relative" }}>
+    <div style={{ position: "relative", width: 640, height: 480 }}>
       {/*<VideoCall ref={localVideoRef} />*/}
-      <HandSignDetector videoRef={localVideoRef} />
-    </div>
+      <HandTracking />
+  </div>
   );
 }
 

@@ -1,16 +1,21 @@
-export function drawHandKeypoints(ctx, keypoints) {
-  if (!keypoints || keypoints.length === 0) return;
+export const drawHandKeypoints = (keypoints, ctx, gestureName = null) => {
+  if (!ctx || !keypoints || keypoints.length === 0) return;
+
+  // Цвет в зависимости от жеста
+  let color = "red"; // по умолчанию
+  if (gestureName === "ThumbsUp") color = "green";
+  else if (gestureName === "Victory") color = "blue";
+  else if (gestureName === "Stop") color = "orange";
 
   // Рисуем точки
-  for (let i = 0; i < keypoints.length; i++) {
-    const { x, y } = keypoints[i];
+  keypoints.forEach(({ x, y }) => {
     ctx.beginPath();
     ctx.arc(x, y, 5, 0, 2 * Math.PI);
-    ctx.fillStyle = "red";
+    ctx.fillStyle = color;
     ctx.fill();
-  }
+  });
 
-  // Соединяем линии между ключевыми точками (опционально)
+  // Соединяем линии между ключевыми точками
   const fingers = {
     thumb: [0, 1, 2, 3, 4],
     indexFinger: [0, 5, 6, 7, 8],
@@ -25,9 +30,9 @@ export function drawHandKeypoints(ctx, keypoints) {
       ctx.beginPath();
       ctx.moveTo(points[i].x, points[i].y);
       ctx.lineTo(points[i + 1].x, points[i + 1].y);
-      ctx.strokeStyle = "red";
+      ctx.strokeStyle = color;
       ctx.lineWidth = 2;
       ctx.stroke();
     }
   }
-}
+};
