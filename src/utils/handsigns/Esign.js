@@ -1,6 +1,6 @@
 import {Finger, FingerCurl, FingerDirection, GestureDescription} from 'fingerpose';
 
-export const eSign = new GestureDescription('E');
+export const eSign = new GestureDescription('e');
 // [
 //     [
 //       "Thumb",

@@ -1,6 +1,6 @@
 import {Finger, FingerCurl, FingerDirection, GestureDescription} from 'fingerpose';
 
-export const nSign = new GestureDescription('N');
+export const nSign = new GestureDescription('n');
 // [
 //     [
 //       "Thumb",
