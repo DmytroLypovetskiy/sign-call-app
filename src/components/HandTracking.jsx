@@ -4,7 +4,7 @@ import * as tf from "@tensorflow/tfjs-core";
 import "@tensorflow/tfjs-backend-webgl";
 import * as fp from "fingerpose";
 import { drawHandKeypoints } from "../utils/drawHandKeypoints";
-import { GESTURES } from "../utils/gestures";
+import { GESTURES_AND_SIGNS } from "../utils/gesturesAndSigns";
 
 export default function HandTracking() {
   const videoRef = useRef(null);
@@ -53,8 +53,8 @@ export default function HandTracking() {
           const keypoints = hands[0].keypoints;
 
           // Распознаем жест
-          console.log(GESTURES)
-          const GE = new fp.GestureEstimator(GESTURES);
+          console.log(GESTURES_AND_SIGNS)
+          const GE = new fp.GestureEstimator(GESTURES_AND_SIGNS);
 
           const est = GE.estimate(
             keypoints.map(k => [k.x, k.y, k.z || 0]),
