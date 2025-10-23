@@ -5,6 +5,7 @@ import { StopGesture } from "./gestures/StopGesture";
 import { PointGesture } from "./gestures/PointGesture";
 
 // Sign language definitions
+/*
 import { aSign } from "./handsigns/Asign";
 import { bSign } from "./handsigns/Bsign";
 import { cSign } from "./handsigns/Csign";
@@ -31,15 +32,17 @@ import { wSign  } from "./handsigns/Wsign";
 import { xSign  } from "./handsigns/Xsign";
 import { ySign  } from "./handsigns/Ysign";
 import { zSign  } from "./handsigns/Zsign";
+*/
 
 
 export const GESTURES_AND_SIGNS = [
   //fp.Gestures.VictoryGesture,
   //fp.Gestures.ThumbsUpGesture,
-  //VictoryGesture,
-  // ThumbsUpGesture,
-  //StopGesture,
-  //PointGesture,
+  VictoryGesture,
+  ThumbsUpGesture,
+  StopGesture,
+  PointGesture,
+  /*
   aSign,
   bSign,
   cSign,
@@ -65,6 +68,7 @@ export const GESTURES_AND_SIGNS = [
   wSign,
   xSign,
   ySign,
-  zSign 
+  zSign,
+  */
   // new fp.GestureDescription("A"), new fp.GestureDescription("B"), ...
 ];

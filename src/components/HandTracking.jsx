@@ -91,7 +91,7 @@ export default function HandTracking() {
   }, []);
 
   return (
-    <div style={{ position: "relative", width: 640, height: 480 }}>
+    <div style={{ position: "relative", width: 640, height: 480, margin: "0 auto" }}>
       <video
         ref={videoRef}
         width={640}

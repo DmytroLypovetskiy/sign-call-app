@@ -5,10 +5,10 @@ import './App.css';
 function App() {
   
   return (
-    <div style={{ position: "relative", width: 640, height: 480 }}>
+    <>
       {/*<VideoCall ref={localVideoRef} />*/}
       <HandTracking />
-  </div>
+    </>
   );
 }
 
