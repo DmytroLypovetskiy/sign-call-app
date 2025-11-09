@@ -66,6 +66,7 @@ In the project directory, you can run:
 ### `node trainModel.js`
 
 NodeJS will generate several files in `public/model/`
+
 `model.json` - Contains the model architecture — the definition of all layers (LSTM, Dense, Dropout, etc.) and how they are connected. It also includes references to the weight files and metadata (like optimizer, loss, and metrics).
 
 `weights.bin` - Stores all the learned parameters (weights and biases) of the neural network in a binary format. These are the actual “knowledge” your model gained during training. The size of this file depends on the total number of trainable parameters.
