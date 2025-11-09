@@ -4,7 +4,7 @@ Project git repository (https://github.com/DmytroLypovetskiy/sign-call-app/).
 
 ## Project Structure
 
-`
+```
 sign-call-app/
 ├── src/ # React components
 │ ├── components/
@@ -19,8 +19,7 @@ sign-call-app/
 │ └── model/ # Trained model files (model.json, weights.bin, labels.json)
 ├── trainModel.js # Node.js training script
 └── package.json
-
-`
+```
 
 ## How It Works
 
