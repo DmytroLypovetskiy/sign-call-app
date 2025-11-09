@@ -2,9 +2,42 @@
 
 Project git repository (https://github.com/DmytroLypovetskiy/sign-call-app/).
 
+## Project Structure
+
+sign-call-app/
+├── src/ # React components
+│ ├── components/
+│ │ ├── HandTracking.jsx # Main hand detection logic
+│ │ └── VideoCall.jsx # (optional) future video integration
+│ └── utils/
+│ ├── drawHandKeypoints.js
+│ └── gesturesAndSigns.js
+├── data/
+│ └── gestures.json # Training data for the AI model
+├── public/
+│ └── model/ # Trained model files (model.json, weights.bin, labels.json)
+├── trainModel.js # Node.js training script
+└── package.json
+
+## How It Works
+
+The application detects hand landmarks in real time using **MediaPipe Hands** and **TensorFlow.js**.  
+It recognizes static gestures (like 👍 and ✌️) with **Fingerpose**, and dynamic motion sequences are processed by a trained **LSTM model** to classify gestures over time.
+
+Workflow:
+
+1. The browser camera captures a video feed.
+2. Keypoints from the detected hand (21 points × 3 coordinates) are passed to the AI model.
+3. The trained LSTM network predicts which gesture the sequence represents.
+4. The result is displayed on screen in real time.
+
 ## Run React APP
 
-In the project directory, you can run:
+Installing dependancies
+
+### `npm install`
+
+Start the App:
 
 ### `npm start`
 
@@ -32,5 +65,7 @@ In the project directory, you can run:
 
 NodeJS will generate several files in `public/model/`
 `model.json` - Contains the model architecture — the definition of all layers (LSTM, Dense, Dropout, etc.) and how they are connected. It also includes references to the weight files and metadata (like optimizer, loss, and metrics).
+
 `weights.bin` - Stores all the learned parameters (weights and biases) of the neural network in a binary format. These are the actual “knowledge” your model gained during training. The size of this file depends on the total number of trainable parameters.
+
 `labels.json` - A simple JSON array containing the class labels (e.g., ["thumbs_up", "victory"]). It maps the model’s numerical output (e.g., 0 or 1) to a human-readable gesture name.
